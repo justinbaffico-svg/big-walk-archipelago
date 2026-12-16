@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkpoint browser review</title><script>
+if (new URLSearchParams(location.search).has('touch')) Object.defineProperty(navigator, 'maxTouchPoints', {value: 1});
+const reviewPad = { id: 'Checkpoint review standard controller', index: 0, connected: true, mapping: 'standard', axes: [0,0,0,0], buttons: Array.from({length:17},()=>({pressed:false,touched:false,value:0})), timestamp:0 };
+window.reviewPad = reviewPad;
+Object.defineProperty(navigator, 'getGamepads', {value:()=>[reviewPad]});
+</script></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script><script type="module" src="/src/dev/checkpointReview.ts"></script></body></html>

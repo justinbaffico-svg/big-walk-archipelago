@@ -1,0 +1,48 @@
+# Big Walking on your always-on PC. Full walkthrough: HOSTING.md
+#
+#   LAN only (same Wi-Fi):        docker compose up -d --build            -> http://<pc-ip>:3000
+#   Instant public test URL:      docker compose --profile quick up -d --build
+#                                  docker compose logs quicktunnel         (look for https://....trycloudflare.com)
+#   Your own permanent address:   put CLOUDFLARE_TUNNEL_TOKEN in .env, then
+#                                  docker compose --profile tunnel up -d --build
+#   Update after pulling changes: git pull && docker compose --profile tunnel up -d --build
+
+services:
+  game:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-0.2.0-private.1}
+        APP_COMMIT: ${APP_COMMIT:-unknown}
+    image: big-walking:latest
+    restart: unless-stopped
+    environment:
+      PORT: "3000"
+      SAVE_DIR: /app/data/saves
+      TURN_URLS: ${TURN_URLS:-}
+      TURN_USERNAME: ${TURN_USERNAME:-}
+      TURN_CREDENTIAL: ${TURN_CREDENTIAL:-}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "3000:3000"
+
+  # Permanent https://game.yourdomain.com via a Cloudflare named tunnel (no router changes needed).
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - game
+
+  # Throwaway https://random-words.trycloudflare.com URL — great for a first test, changes every restart.
+  quicktunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["quick"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://game:3000
+    depends_on:
+      - game
