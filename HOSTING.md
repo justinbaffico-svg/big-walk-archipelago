@@ -1,6 +1,6 @@
 # Hosting Big Walking on your always-on PC (beginner guide)
 
-**What you'll end up with:** a game at `https://bigwalk.yourdomain.com`. One person starts an online island and copies its crew invite from Settings; friends open that invite in Chrome / Safari (laptop or phone) and press **Continue saved crew** to join the same island with proximity voice. Your PC does the hosting; nothing needs to be opened on your router.
+**What you'll end up with:** a game at `https://bigwalk.yourdomain.com`. One person starts an online island and copies its crew invite from Settings; friends open that invite in Chrome / Safari (laptop or phone) and choose **Join with code** to join the same island with proximity voice. Your PC does the hosting; nothing needs to be opened on your router.
 
 **Existing setup:** if your PC already runs cloudflared and Cloudflare Access for `bigwalk.yourdomain.com`, keep that connector and policy. Read the existing-setup note in section 4, then sections 5–7 for crew saves and voice. You do not need a second tunnel.
 
