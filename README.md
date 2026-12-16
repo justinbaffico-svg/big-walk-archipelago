@@ -1,35 +1,85 @@
 # Big Walking Archipelago
 
-**[Explore Open World Live (No Login)](https://bigwalk.baffico.me/)** · **[Project Page & Walkthrough](https://baffico.me/projects/big-walk/)** · **[Self-Hosting Guide](./HOSTING.md)** · **[MIT License](./LICENSE)**
+A four-player browser game by **[Justin Baffico](https://baffico.me/)**
 
-![Big Walking companions waving and pointing](docs/screenshots/hero-crew-plaza.jpg)
+**[Explore solo](https://bigwalk.baffico.me/)** · [Try a puzzle here](#try-one-of-the-puzzles) · [Project walkthrough](https://baffico.me/projects/big-walk/) · [Host on Cloudflare](https://github.com/justinbaffico-svg/big-walking-server) · [Host with Docker](#quick-start)
 
-> **Fan Tribute & Non-Commercial Notice:** Inspired by **House House's award-winning *Big Walk*** — a strictly non-commercial hobby project built after finishing the game and wanting DLC to keep exploring and solving co-op puzzles with friends. All code, procedural 3D geometry, shaders, physics, and puzzle logic in this repository are original; this project is not affiliated with, endorsed by, or connected to House House in any way.
+[![Three colorful walkers on the trail, one pointing a bright yellow beam across the screen](docs/screenshots/hero-crew-plaza.jpg)](https://bigwalk.baffico.me/)
 
-**Big Walking Archipelago** is a browser-based 4-player 3D co-op puzzle archipelago with spatial WebRTC proximity voice, physical 4-channel walkie-talkies, persistent crew save codes, and 21+ cooperative mechanical and communication puzzles across an open island world. Play the solo open-world explorer instantly at [bigwalk.baffico.me](https://bigwalk.baffico.me/), or self-host the full 4-player server for your crew with one Docker command.
+My friends and I finished House House’s *Big Walk* and wanted another island. I ended up building an archipelago.
 
----
+I taught middle school computer science before I went into instructional design. You can probably spot the teacher in these 21 puzzles. Figuring something out is only half the job. How do you help a friend see what you see?
 
-## Engineering Highlights
+## Try one of the puzzles
 
-- **Deterministic Shared Physics & Puzzle Simulation (`packages/shared`)** — One authoritative kinematic character controller, terrain/collider world, item-carrying/stacking system, and puzzle state machine shared verbatim across the Colyseus server, Three.js browser client, and automated bot harness.
-- **Low-Bandwidth Colyseus Delta Snapshots (`packages/server`)** — Schema delta snapshots paired with `permessage-deflate` cut per-tick wire payload from **20.2 KB → 375 B/tick** (~**59 kbps/player**), keeping 4-player sessions snappy even over cellular or tunneled home connections.
-- **Spatial WebRTC Proximity Voice + Physical Walkie-Talkies** — Mesh WebRTC audio attenuated by in-world distance (~30 m falloff) plus physical 4-channel handheld radios you pick up in the world and key (`T` / `Options + Triangle`) to talk across cliffs, domes, and sealed puzzle rooms, with optional TURN relay support for strict mobile/office NATs.
-- **21+ Co-Op Puzzles Verified by Automated 2/3/4-Bot Solvers (1,370+ Tests)** — Every puzzle room and progression gate is continuously exercised by headless 2-, 3-, and 4-bot solvers with perception-gated honesty checks, alongside room persistence and checkpoint integration suites (`docs/CHEAT_SHEET.md`).
-- **WebGL `<StaticBatch>` & Pooled-Light Pipeline (`packages/client`)** — Procedural architecture, foliage, and landmark meshes are merged through a static batching pass with pooled dynamic lights so the full archipelago stays smooth on laptops and phones alike.
-- **4-Mode Hot-Swapping Input** — Seamlessly switches mid-stride between **Keyboard + Mouse**, **DualSense / Xbox Gamepads**, **Mobile Touch Controls**, and **Backbone / Mobile Controllers** with live on-screen prompts.
+**How many little black heads are lit up across both pictures?** In the game, you get 3½ seconds. Each player can see only one side.
 
----
+| Your view | Your friend’s view |
+| :---: | :---: |
+| [![East side of Blue Signal. Five towers show one, one, two, zero and zero heads.](docs/screenshots/signal-east.jpg)](docs/screenshots/signal-east.jpg) | [![West side of Blue Signal. Five towers show two, two, one, two and three heads.](docs/screenshots/signal-west.jpg)](docs/screenshots/signal-west.jpg) |
 
-## Screenshots
+<details>
+<summary><strong>Check your count</strong></summary>
 
-| Starting Shore & Starter Path | Lighthouse Hub Plaza | Cooperative Puzzle Room |
-| :---: | :---: | :---: |
-| ![Crew gathered on the starting shore](docs/screenshots/shore-crew.jpg) | ![Crew waving at the lighthouse hub plaza](docs/screenshots/lighthouse-crew.jpg) | ![Co-op puzzle room mechanics](docs/screenshots/coop-puzzle-room.jpg) |
+**14.** Four on the east side and ten on the west. In the game you have to agree on a total, dial it in and submit it. The pattern changes on the next attempt.
+
+</details>
+
+### What I changed after playtesting
+
+During a playtest, the instructions for using the walkie-talkie covered the very thing the player needed to describe.
+
+| Before | After |
+| :---: | :---: |
+| ![The radio controls cover the middle row of lamps](docs/screenshots/signal-before.jpg) | ![With the prompt gone, the player can see all five towers while holding the radio](docs/screenshots/signal-after.jpg) |
+
+I changed the [radio prompt](packages/client/src/ui/Hud.tsx) to disappear after three seconds. The channel stays visible in the corner. I also closed a loophole in [Blue Signal](packages/shared/src/puzzles/11-blue-signal.ts) that let a third player run between the two sides and read both sets of lights.
+
+## How would you describe the third symbol?
+
+| The pattern you see | The tiles your friend can reach |
+| :---: | :---: |
+| ![The target sequence of five hand-drawn symbols in the Orange Barn](docs/screenshots/barn-target.jpg) | ![Nine symbol tiles hang on the other side of the soundproof glass](docs/screenshots/barn-rack.jpg) |
+
+In the [Orange Barn](packages/shared/src/puzzles/10-orange-barn.ts), you’re looking at the answer and your friend has the pieces. You can see each other through the window, but the glass cuts off voice chat. Try drawing that third symbol in the air.
+
+## A walk around the islands
+
+| Grab a radio | Pick a trail |
+| :--- | :--- |
+| ![Three walkers wave next to the yellow radios on the starting beach](docs/screenshots/shore-crew.jpg) | ![A signpost at a fork in the trail points toward Red Tower, Hoop and HQ, and Checkers](docs/screenshots/bridge-crew.jpg) |
+| Match channels to talk when you’re too far apart to hear each other. | Split up at the fork. Good luck agreeing on what “over by the tree” means. |
+
+| Find the live microphone | Make a pattern |
+| :--- | :--- |
+| ![Microphone stands under the striped roof of the sound check dome](docs/screenshots/mic-dome.jpg) | ![Blue kettles mark squares on the other side of a red window in a four-player session](docs/screenshots/coop-puzzle-room.jpg) |
+| Try each mic until your friend in the headphones raises a hand. | Arrange the blue kettles so your partner can copy the pattern onto a button panel. |
+
+| Pass it uphill | Bring it home |
+| :--- | :--- |
+| ![Two walkers wait on a grassy slope during the heavy ball relay at sunset](docs/screenshots/ball-relay.jpg) | ![The crew celebrates the fourth green gourd beside the unlocked lighthouse key machine](docs/screenshots/lighthouse-crew.jpg) |
+| The ball is too heavy to carry uphill. Hand it off and run ahead for the next pass. | Four green gourds unlock the key that gets the crew across the drawbridge. |
+
+*These are in-game captures. The posed group shots use test companions. The online puzzle shots come from multiplayer playtests.*
+
+## How I built it
+
+- **One world, several viewpoints.** [Three.js and React](packages/client/src) draw the world in each browser. The [Colyseus server](packages/server/src/IslandRoom.ts) runs the puzzles and broadcasts [changes to the world](packages/shared/src/net/snapshotDelta.ts) 20 times a second.
+- **Sound as a game mechanic.** [WebRTC voice](packages/client/src/comms/VoiceComms.ts) fades with distance. Handheld radios extend your range, but some puzzle rooms block even those.
+- **Different ways to play.** The [input manager](packages/client/src/core/InputManager.ts) switches between keyboard and mouse, touch and controllers during play.
+- **Two ways to test a puzzle.** [Automated solvers](packages/shared/test/puzzles) check that a crew can earn the reward. First-person playtests catch things like the radio prompt blocking a clue.
+
+[![The lighthouse beam sweeps over the trees and a campfire at dusk](docs/screenshots/lighthouse-dusk.jpg)](https://bigwalk.baffico.me/)
+
+**[Play the solo explorer](https://bigwalk.baffico.me/)** · [See more of my projects](https://baffico.me/projects/) · [Visit my arcade](https://coin.baffico.me/)
+
+Big Walking is an unofficial, non-commercial fan project inspired by House House’s *Big Walk*. It is independent of House House. [MIT license](LICENSE)
 
 ---
 
 ## Quick Start
+
+**Want to play with up to three friends without leaving a computer on?** Use the [Cloudflare version](https://github.com/justinbaffico-svg/big-walking-server#host-a-game-for-friends). The steps below run the server on your own computer.
 
 ### 1. Docker Compose — Home Wi-Fi / LAN
 
@@ -50,12 +100,12 @@ docker compose --profile quick up -d --build
 docker compose logs quicktunnel
 ```
 
-Copy the printed `https://....trycloudflare.com` URL and share it with up to 3 friends.
+Only use a quick tunnel with disposable saves and no relay credentials. Anyone with its address can access the island list. Open the printed HTTPS address, choose **Start a new island**, then **Invite**. Friends open the full link and choose **Join with code**. Stop the temporary tunnel with `docker compose --profile quick down` before using a protected hostname.
 
-### 3. Permanent Self-Hosted Server (Cloudflare Tunnel + Optional Access)
+### 3. Permanent Self-Hosted Server (Cloudflare Tunnel + Access)
 
 1. Copy `.env.example` to `.env` and set `CLOUDFLARE_TUNNEL_TOKEN` (and optional `TURN_URLS` / `TURN_USERNAME` / `TURN_CREDENTIAL` for mobile/office voice).
-2. Point your Cloudflare Tunnel Public Hostname (`bigwalk.yourdomain.com`) at `http://game:3000`.
+2. Protect the whole hostname with Cloudflare Access before publishing it. Point your Cloudflare Tunnel Public Hostname (`bigwalk.yourdomain.com`) at `http://game:3000`.
 3. Launch both services:
 
 ```bash
