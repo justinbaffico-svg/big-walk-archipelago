@@ -73,7 +73,7 @@ In the [Orange Barn](packages/shared/src/puzzles/10-orange-barn.ts), you’re lo
 
 **[Play the solo explorer](https://bigwalk.baffico.me/)** · [See more of my projects](https://baffico.me/projects/) · [Visit my arcade](https://coin.baffico.me/)
 
-Big Walking is an unofficial, non-commercial fan project inspired by House House’s *Big Walk*. It is independent of House House. [MIT license](LICENSE)
+Big Walking is an unofficial, non-commercial fan project inspired by House House’s *Big Walk*. It is not affiliated with House House. Free for personal, non-commercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md); see the [fan project notice](NOTICE.md).
 
 ---
 
