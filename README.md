@@ -1,8 +1,11 @@
-# Big Walking Archipelago
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/github/header-dark.svg">
+  <img src="docs/github/header-light.svg" alt="Big Walking Archipelago" width="100%">
+</picture>
 
 A four-player browser game by **[Justin Baffico](https://baffico.me/)**
 
-**[Explore solo](https://bigwalk.baffico.me/)** · [Try a puzzle here](#try-one-of-the-puzzles) · [Project walkthrough](https://baffico.me/projects/big-walk/) · [Host on Cloudflare](https://github.com/justinbaffico-svg/big-walking-server) · [Host with Docker](#quick-start)
+**[Explore solo](https://bigwalk.baffico.me/)** &ensp;·&ensp; [Try a puzzle here](#try-one-of-the-puzzles) &ensp;·&ensp; [Project walkthrough](https://baffico.me/projects/big-walk/) &ensp;·&ensp; [Host on Cloudflare](https://github.com/justinbaffico-svg/big-walking-server) &ensp;·&ensp; [Host with Docker](#quick-start)
 
 [![Three colorful walkers on the trail, one pointing a bright yellow beam across the screen](docs/screenshots/hero-crew-plaza.jpg)](https://bigwalk.baffico.me/)
 
